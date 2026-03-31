@@ -5,15 +5,16 @@ const jwt = require("jsonwebtoken");
 const multer = require("multer");
 const path = require("path");
 const cors = require("cors");
+require("dotenv").config();
 const port = process.env.PORT || 4000;
 
 app.use(express.json());
 app.use(cors());
 
-// Database Connection With MongoDB
-mongoose.connect("mongodb+srv://raj123:chandan123@cluster0.fphgodo.mongodb.net/e-commerce")
+ // Database Connection With MongoDB
+mongoose.connect(process.env.MONGO_URI || "mongodb+srv://raj123:chandan123@cluster0.fphgodo.mongodb.net/e-commerce")
 .then(() => console.log("MongoDB Connected ✅"))
-.catch(err => console.log(err));
+.catch(err => console.log(err)); 
 
 // paste your mongoDB Connection string above with password
 // password should not contain '@' special character
